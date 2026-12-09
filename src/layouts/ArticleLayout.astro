@@ -1,0 +1,37 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import { type Article, formatDate, readingTime } from '../lib/writing';
+interface Props { article: Article }
+const { article } = Astro.props;
+const { data } = article;
+const url = new URL(`/writing/${data.slug}`, Astro.site).href;
+const shareUrl = encodeURIComponent(url);
+const shareTitle = encodeURIComponent(data.title);
+---
+<BaseLayout title={`${data.title} - Samson Kirigua`} description={data.description} nav="writing" noindex={data.draft || !data.publishedAt || data.publishedAt.getTime() > Date.now()} preview={{
+  title: data.title, description: data.previewDescription ?? data.description,
+  image: data.previewImage, imageAlt: data.cover?.alt, type: 'article',
+  publishedAt: data.publishedAt?.toISOString(), updatedAt: data.updatedAt?.toISOString(), author: 'Samson Kirigua',
+}}>
+  <main class="writing writing-article container">
+    <article>
+      <header class="writing-column writing-article-header">
+        <a class="writing-back" href="/writing">← All writing</a>
+        <h1>{data.title}</h1>
+        <p class="writing-meta">Samson Kirigua · {data.publishedAt ? <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> : 'Draft'} · {readingTime(article)} min read</p>
+      </header>
+      {data.cover && <ArticleHero cover={data.cover} />}
+      <div class="writing-column writing-body"><slot /></div>
+      <footer class="writing-column writing-article-footer">
+        <div class="writing-share">
+          <span>Share</span>
+          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}>LinkedIn</a>
+          <a href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}>X</a>
+          <a href={`https://wa.me/?text=${shareTitle}%20${shareUrl}`}>WhatsApp</a>
+        </div>
+        <a class="writing-back" href="/writing">← All writing</a>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>

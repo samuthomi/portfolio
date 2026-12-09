@@ -1,6 +1,6 @@
 ---
-// Four variants, matching the four hand-written navs from before the migration.
-export type NavVariant = 'home' | 'case-study' | 'resume' | 'contact';
+// Shared page navigation variants.
+export type NavVariant = 'home' | 'case-study' | 'resume' | 'contact' | 'writing';
 interface Props { variant: NavVariant }
 const { variant } = Astro.props;
 
@@ -8,22 +8,34 @@ const links: Record<NavVariant, { href: string; label: string; active?: boolean 
   home: [
     { href: '#hero', label: 'Home', active: true },
     { href: '/#work', label: 'Work' },
+    { href: '/writing', label: 'Writing' },
     { href: '/#about', label: 'About' },
     { href: '/#contact', label: 'Contact' },
   ],
   'case-study': [
     { href: '/#hero', label: 'Home' },
+    { href: '/#work', label: 'Work' },
+    { href: '/writing', label: 'Writing' },
     { href: '/#about', label: 'About' },
     { href: '/contact', label: 'Contact' },
   ],
   resume: [
     { href: '/', label: 'Home' },
-    { href: '/#about', label: 'About' },
     { href: '/#work', label: 'Work' },
+    { href: '/writing', label: 'Writing' },
+    { href: '/#about', label: 'About' },
+    { href: '/#contact', label: 'Contact' },
+  ],
+  writing: [
+    { href: '/', label: 'Home' },
+    { href: '/#work', label: 'Work' },
+    { href: '/writing', label: 'Writing', active: true },
+    { href: '/#about', label: 'About' },
     { href: '/#contact', label: 'Contact' },
   ],
   contact: [
     { href: '/', label: 'Work' },
+    { href: '/writing', label: 'Writing' },
     { href: '/#about', label: 'About' },
     { href: '/contact', label: 'Contact', active: true },
   ],
@@ -41,7 +53,7 @@ const links: Record<NavVariant, { href: string; label: string; active?: boolean 
         </button>
       )}
       <ul class="nav-links">
-        {links[variant].map((l) => <li><a href={l.href} class={l.active ? 'active' : undefined}>{l.label}</a></li>)}
+        {links[variant].map((l) => <li><a href={l.href} class={l.active ? 'active' : undefined} aria-current={l.active ? (variant === 'writing' && Astro.url.pathname !== '/writing' ? 'location' : 'page') : undefined}>{l.label}</a></li>)}
       </ul>
     </div>
   </div>
