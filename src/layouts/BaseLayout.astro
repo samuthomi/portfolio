@@ -28,7 +28,9 @@ const { title, description, nav, noindex = false, preview = {} } = Astro.props;
 // Extensionless public URL, matching how Cloudflare Pages serves each page.
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
 const pageUrl = new URL(path, Astro.site).href;
-const previewImage = new URL(preview.image ?? '/images/og/home.jpg', Astro.url.origin).href;
+const previewOrigin = process.env.CF_PAGES_BRANCH === 'feature/writing-section' && process.env.CF_PAGES_URL
+  ? process.env.CF_PAGES_URL : Astro.site;
+const previewImage = new URL(preview.image ?? '/images/og/home.jpg', previewOrigin).href;
 const previewAlt = preview.imageAlt ?? 'Samson Kirigua, Senior Product Designer';
 ---
 <!doctype html>
