@@ -26,9 +26,14 @@ export const formatDate = (date: Date) => new Intl.DateTimeFormat('en-GB', {
   day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
 }).format(date);
 
-/** Drafts are visible only in Astro's local development server, never a production build. */
+/** Show drafts for local review and the designated Cloudflare feature preview only. */
+export function isWritingPreview() {
+  return import.meta.env.DEV || (
+    process.env.CF_PAGES === '1' && process.env.CF_PAGES_BRANCH === 'feature/writing-section'
+  );
+}
 export async function visibleArticles() {
-  return import.meta.env.DEV ? (await getCollection('writing')).sort((a, b) =>
+  return isWritingPreview() ? (await getCollection('writing')).sort((a, b) =>
     (b.data.publishedAt?.getTime() ?? 0) - (a.data.publishedAt?.getTime() ?? 0)
   ) : publishedArticles();
 }

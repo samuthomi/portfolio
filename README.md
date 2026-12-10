@@ -85,4 +85,4 @@ draft: true
 
 Write the approved article below the frontmatter. Reading time is calculated at build time. The cover is optional; if animated, provide a non-looping GIF, exact one-cycle duration in milliseconds and matching aspect ratios for all variants. A static cover is always shown first, and motion loads only when requested. Provide a 1200 × 630 static JPEG for social sharing. Run `npm run build` and `npx wrangler pages dev dist` before merging. The sitemap is generated from production content at `/sitemap.xml`. Never change a published slug.
 
-Run `npm run dev` to review drafts locally before assigning a date. Production builds never generate draft or future-dated pages or listings.
+Run `npm run dev` to review drafts locally before assigning a date. The designated Cloudflare preview branch `feature/writing-section` also renders draft articles for design review; those pages and the preview index are marked noindex. All other production builds exclude draft and future-dated pages and listings; the sitemap always excludes drafts.
