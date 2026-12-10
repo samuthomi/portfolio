@@ -61,6 +61,7 @@ const writing = defineCollection({
       height: z.number().int().positive(),
       alt: z.string(),
     }).optional(),
+    thumbnail: z.string().optional(),
     previewImage: z.string().optional(),
     previewDescription: z.string().optional(),
   }).refine(data => data.draft || !!data.publishedAt, {
