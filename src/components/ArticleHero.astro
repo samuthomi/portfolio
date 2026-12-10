@@ -1,0 +1,71 @@
+---
+import type { Article } from '../lib/writing';
+interface Props { cover: NonNullable<Article['data']['cover']> }
+const { cover } = Astro.props;
+---
+<figure class="writing-hero" data-writing-hero data-static={cover.staticSrc} data-mobile-static={cover.mobileStaticSrc} data-animation={cover.animatedSrc} data-mobile-animation={cover.mobileAnimatedSrc} data-duration={cover.durationMs}>
+  <picture>
+    {cover.mobileStaticSrc && <source media="(max-width: 600px)" srcset={cover.mobileStaticSrc} width={480} height={360}>}
+    <img src={cover.staticSrc} alt={cover.alt} width={cover.width} height={cover.height} decoding="async">
+  </picture>
+  {cover.animatedSrc && <button type="button" class="writing-motion" hidden aria-label="Replay animation">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+    <span>Replay animation</span>
+  </button>}
+</figure>
+<script>
+  for (const hero of document.querySelectorAll<HTMLElement>('[data-writing-hero]')) {
+    const button = hero.querySelector<HTMLButtonElement>('button');
+    const image = hero.querySelector<HTMLImageElement>('img');
+    const mobileSource = hero.querySelector<HTMLSourceElement>('picture source[media]');
+    const label = button?.querySelector('span');
+    if (!button || !image || !label || !hero.dataset.animation) continue;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let playing = false;
+    let run = 0;
+    const stop = () => {
+      run++;
+      clearTimeout(timer);
+      image.onload = null;
+      image.onerror = null;
+      if (mobileSource) mobileSource.srcset = hero.dataset.mobileStatic ?? '';
+      image.src = hero.dataset.static!;
+      playing = false;
+      label.textContent = 'Replay animation';
+      button.setAttribute('aria-label', 'Replay animation');
+    };
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (playing) { stop(); return; }
+      // Motion is opt-in, including for reduced-motion and data-saving users.
+      if (reduced.matches || connection?.saveData) return;
+      playing = true;
+      label.textContent = 'Stop animation';
+      button.setAttribute('aria-label', 'Stop animation');
+      const token = ++run;
+      const mobile = matchMedia('(max-width: 600px)').matches;
+      const src = mobile && hero.dataset.mobileAnimation
+        ? hero.dataset.mobileAnimation : hero.dataset.animation!;
+      const animation = new URL(src, location.href);
+      animation.searchParams.set('play', String(Date.now()));
+      image.onload = () => {
+        if (token === run) timer = setTimeout(stop, Number(hero.dataset.duration));
+      };
+      image.onerror = stop;
+      // The matching <picture><source> overrides img.src on mobile. Switch
+      // its srcset too or the static poster continues to win.
+      if (mobile && mobileSource) mobileSource.srcset = animation.href;
+      image.src = animation.href;
+    });
+    const preferenceChanged = () => {
+      if (reduced.matches || connection?.saveData) {
+        if (playing) stop();
+        button.hidden = true;
+      } else button.hidden = false;
+    };
+    reduced.addEventListener('change', preferenceChanged);
+    preferenceChanged();
+  }
+</script>

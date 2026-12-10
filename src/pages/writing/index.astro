@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { visibleArticles, isWritingPreview } from '../../lib/writing';
+const articles = await visibleArticles();
+const description = 'Reflections on digital products, people and the decisions we make along the way.';
+---
+<BaseLayout title="Writing - Samson Kirigua" description={description} nav="writing" noindex={isWritingPreview()}>
+  <main class="writing writing-index container">
+    <header class="writing-intro">
+      <h1>Writing</h1>
+      <p>{description}</p>
+    </header>
+    {articles.length ? <ul class="writing-list">{articles.map(article => <ArticleCard article={article} />)}</ul> : <p class="writing-empty">No articles published yet.</p>}
+  </main>
+</BaseLayout>

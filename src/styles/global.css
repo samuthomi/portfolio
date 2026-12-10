@@ -1390,3 +1390,51 @@ body:has(.lightbox[open]) {
     .work-grid--3 { grid-template-columns: 1fr; }
 }
 .work-grid--3 .cs-card-body { padding: var(--space-4); }
+
+
+/* Writing — editorial layouts, scoped to the new section. */
+.writing { padding-block: var(--space-8) var(--space-12); font-size: clamp(17px, 2vw, 19px); line-height: clamp(28px, 3vw, 30px); overflow-wrap: anywhere; }
+.writing p { line-height: inherit; }
+.writing-index h1 { font-size: clamp(36px, 5vw, 48px); }
+.writing-intro { max-width: var(--content-width); margin-bottom: var(--space-6); }
+.writing-intro p { margin-bottom: 0; }
+.writing-list { list-style: none; border-top: 1px solid var(--color-border); }
+.writing-entry { border-bottom: 1px solid var(--color-border); padding-block: var(--space-4); }
+.writing-card { display: grid; gap: var(--space-4); align-items: center; }
+.writing-card--illustrated { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.writing-card img, .writing-hero img { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--color-surface); }
+.writing-card-copy { min-width: 0; max-width: var(--content-width); }
+.writing-card h2 { font-size: clamp(24px, 3.2vw, 30px); line-height: 1.2; margin-bottom: var(--space-1); }
+.writing-card p { margin-bottom: var(--space-2); }
+.writing-card:hover h2, .writing-card:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.writing .writing-meta { font-size: clamp(13px, 1.5vw, 14px); line-height: 1.5; margin-bottom: var(--space-2); }
+.writing-read, .writing-back, .writing-motion { font-size: 14px; line-height: 1.5; }
+.writing-read { text-decoration: none; }
+.writing-card:hover .writing-read, .writing-card:focus-visible .writing-read { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.writing-back:hover, .writing-back:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+.writing-column { max-width: var(--content-width); margin-inline: auto; }
+.writing-article-header h1 { font-size: clamp(32px, 4.6vw, 44px); line-height: 1.12; margin-block: var(--space-3) var(--space-2); }
+.writing-article-header { margin-bottom: var(--space-4); }
+.writing-hero { position: relative; margin: 0 0 var(--space-6); }
+.writing-hero img { object-fit: contain; }
+.writing-motion { position: absolute; right: 16px; bottom: 16px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; min-height: 44px; border: 1px solid rgba(37,53,51,.22); background: rgba(241,242,234,.96); color: var(--color-text); font-family: var(--font-sans); border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(37,53,51,.12); backdrop-filter: blur(6px); }
+.writing-motion svg { width: 18px; height: 18px; flex: none; }
+.writing-motion:hover { background: var(--color-surface-deep); }
+.writing-body h2 { font-size: clamp(24px, 3vw, 28px); margin-top: var(--space-5); }
+.writing-body p { margin-bottom: var(--space-3); }
+.writing-body ul, .writing-body ol { padding-left: var(--space-3); margin-bottom: var(--space-3); }
+.writing-body a { text-decoration: underline; text-underline-offset: 3px; }
+.writing-body img { max-width: 100%; height: auto; }
+.writing-article-footer { border-top: 1px solid var(--color-border); margin-top: var(--space-6); padding-top: var(--space-3); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); }
+.writing :is(a, button):focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
+.footer-links { flex-wrap: wrap; justify-content: center; }
+@media (max-width: 768px) {
+  .writing { padding-block: var(--space-6) var(--space-8); font-size: 17px; line-height: 28px; }
+  .writing-card--illustrated { grid-template-columns: 1fr; gap: var(--space-2); }
+  .writing-index h1 { font-size: 36px; }
+  .writing-article-header h1 { font-size: 32px; }
+  .writing-card h2, .writing-body h2 { font-size: 24px; }
+  .writing .writing-meta { font-size: 13px; }
+  .nav-links a.active { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .writing-motion { display: none; } }

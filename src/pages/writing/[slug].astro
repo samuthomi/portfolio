@@ -1,0 +1,11 @@
+---
+import { render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { visibleArticles } from '../../lib/writing';
+export async function getStaticPaths() {
+  return (await visibleArticles()).map(article => ({ params: { slug: article.data.slug }, props: { article } }));
+}
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+<ArticleLayout article={article}><Content /></ArticleLayout>

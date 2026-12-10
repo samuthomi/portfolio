@@ -1,0 +1,17 @@
+---
+import { type Article, formatDate, readingTime } from '../lib/writing';
+interface Props { article: Article }
+const { article } = Astro.props;
+const { data } = article;
+---
+<li class="writing-entry">
+  <a class:list={['writing-card', { 'writing-card--illustrated': data.cover }]} href={`/writing/${data.slug}`}>
+    {data.cover && <img src={data.thumbnail ?? data.cover.staticSrc} alt="" width={data.thumbnail ? 1200 : data.cover.width} height={data.thumbnail ? 627 : data.cover.height} loading="lazy" decoding="async">}
+    <div class="writing-card-copy">
+      <p class="writing-meta">{data.publishedAt ? <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> : 'Draft'} · {readingTime(article)} min read</p>
+      <h2>{data.title}</h2>
+      <p>{data.description}</p>
+      <span class="writing-read">Read article <span aria-hidden="true">→</span></span>
+    </div>
+  </a>
+</li>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleHero from '../components/ArticleHero.astro';
+import { type Article, formatDate, readingTime } from '../lib/writing';
+interface Props { article: Article }
+const { article } = Astro.props;
+const { data } = article;
+const url = new URL(`/writing/${data.slug}`, Astro.site).href;
+---
+<BaseLayout title={`${data.title} - Samson Kirigua`} description={data.description} nav="writing" noindex={data.draft || !data.publishedAt || data.publishedAt.getTime() > Date.now()} preview={{
+  title: data.title, description: data.previewDescription ?? data.description,
+  image: data.previewImage, imageWidth: data.previewImage ? 1200 : undefined, imageHeight: data.previewImage ? 627 : undefined, imageAlt: data.cover?.alt, type: 'article',
+  publishedAt: data.publishedAt?.toISOString(), updatedAt: data.updatedAt?.toISOString(), author: 'Samson Kirigua',
+}}>
+  <main class="writing writing-article container">
+    <article>
+      <header class="writing-column writing-article-header">
+        <a class="writing-back" href="/writing">← All writing</a>
+        <h1>{data.title}</h1>
+        <p class="writing-meta">Samson Kirigua · {data.publishedAt ? <time datetime={data.publishedAt.toISOString()}>{formatDate(data.publishedAt)}</time> : 'Draft'} · {readingTime(article)} min read</p>
+      </header>
+      {data.cover && <ArticleHero cover={data.cover} />}
+      <div class="writing-column writing-body"><slot /></div>
+      <footer class="writing-column writing-article-footer">
+        <a class="writing-back" href="/writing">← All writing</a>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>

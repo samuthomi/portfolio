@@ -57,3 +57,32 @@ Astro's default writes `case-study-x/index.html` instead, and every link ending 
 ## Not part of the site
 
 `.agents/`, `.claude/` and `skills-lock.json` hold agent tooling. `carousel.js` is unused and due for removal. `migration/` holds the baseline used to check the Astro migration. None of these are published.
+
+## Publish an article
+
+Create an MDX file under `src/content/writing/`. The slug determines its permanent URL under `/writing/`. Keep `draft: true` until the article is approved; draft and future-dated entries are excluded from routes, listings and sitemap. Set `publishedAt` to the actual publication date in YYYY-MM-DD format and change `draft` to false when ready. Optional `updatedAt` records substantive revisions.
+
+Example frontmatter (leave the date unset while drafting):
+
+```yaml
+---
+slug: my-article
+title: My article
+description: A short listing description.
+draft: true
+# publishedAt: YYYY-MM-DD
+# previewImage: /images/og/my-article.jpg
+# cover:
+#   staticSrc: /images/writing/my-article/static.webp
+#   animatedSrc: /images/writing/my-article/animation.gif
+#   mobileAnimatedSrc: /images/writing/my-article/mobile.gif
+#   durationMs: 6000
+#   width: 1200
+#   height: 675
+#   alt: A meaningful illustration description.
+---
+```
+
+Write the approved article below the frontmatter. Reading time is calculated at build time. The cover is optional; if animated, provide a non-looping GIF, exact one-cycle duration in milliseconds and matching aspect ratios for all variants. A static cover is always shown first, and motion loads only when requested. Provide a 1200 × 630 static JPEG for social sharing. Run `npm run build` and `npx wrangler pages dev dist` before merging. The sitemap is generated from production content at `/sitemap.xml`. Never change a published slug.
+
+Run `npm run dev` to review drafts locally before assigning a date. The designated Cloudflare preview branch `feature/writing-section` also renders draft articles for design review; those pages and the preview index are marked noindex. All other production builds exclude draft and future-dated pages and listings; the sitemap always excludes drafts.
