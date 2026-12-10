@@ -1406,7 +1406,7 @@ body:has(.lightbox[open]) {
 .writing-card-copy { min-width: 0; max-width: var(--content-width); }
 .writing-card h2 { font-size: clamp(24px, 3.2vw, 30px); line-height: 1.2; margin-bottom: var(--space-1); }
 .writing-card p { margin-bottom: var(--space-2); }
-.writing-card:hover h2, .writing-card:focus-visible h2 { text-decoration: underline; text-underline-offset: 4px; }
+.writing-card:hover h2, .writing-card:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .writing .writing-meta { font-size: clamp(13px, 1.5vw, 14px); line-height: 1.5; margin-bottom: var(--space-2); }
 .writing-read, .writing-back, .writing-motion { font-size: 14px; line-height: 1.5; }
 .writing-read { text-decoration: underline; text-underline-offset: 4px; }
