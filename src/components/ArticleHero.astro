@@ -3,8 +3,11 @@ import type { Article } from '../lib/writing';
 interface Props { cover: NonNullable<Article['data']['cover']> }
 const { cover } = Astro.props;
 ---
-<figure class="writing-hero" data-writing-hero data-static={cover.staticSrc} data-animation={cover.animatedSrc} data-mobile-animation={cover.mobileAnimatedSrc} data-duration={cover.durationMs}>
-  <img src={cover.staticSrc} alt={cover.alt} width={cover.width} height={cover.height} style={`aspect-ratio: ${cover.width} / ${cover.height}`} decoding="async">
+<figure class="writing-hero" data-writing-hero data-static={cover.staticSrc} data-mobile-static={cover.mobileStaticSrc} data-animation={cover.animatedSrc} data-mobile-animation={cover.mobileAnimatedSrc} data-duration={cover.durationMs}>
+  <picture>
+    {cover.mobileStaticSrc && <source media="(max-width: 600px)" srcset={cover.mobileStaticSrc} width={480} height={360}>}
+    <img src={cover.staticSrc} alt={cover.alt} width={cover.width} height={cover.height} decoding="async">
+  </picture>
   {cover.animatedSrc && <button type="button" class="writing-motion" hidden>Play illustration</button>}
 </figure>
 <script>
@@ -22,7 +25,8 @@ const { cover } = Astro.props;
       clearTimeout(timer);
       image.onload = null;
       image.onerror = null;
-      image.src = hero.dataset.static!;
+      image.src = matchMedia("(max-width: 600px)").matches && hero.dataset.mobileStatic
+        ? hero.dataset.mobileStatic : hero.dataset.static!;
       playing = false;
       button.textContent = 'Replay illustration';
     };
