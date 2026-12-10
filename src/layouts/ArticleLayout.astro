@@ -9,7 +9,7 @@ const url = new URL(`/writing/${data.slug}`, Astro.site).href;
 ---
 <BaseLayout title={`${data.title} - Samson Kirigua`} description={data.description} nav="writing" noindex={data.draft || !data.publishedAt || data.publishedAt.getTime() > Date.now()} preview={{
   title: data.title, description: data.previewDescription ?? data.description,
-  image: data.previewImage, imageWidth: data.previewImage ? 1200 : undefined, imageHeight: data.previewImage ? 629 : undefined, imageAlt: data.cover?.alt, type: 'article',
+  image: data.previewImage, imageWidth: data.previewImage ? 1200 : undefined, imageHeight: data.previewImage ? 627 : undefined, imageAlt: data.cover?.alt, type: 'article',
   publishedAt: data.publishedAt?.toISOString(), updatedAt: data.updatedAt?.toISOString(), author: 'Samson Kirigua',
 }}>
   <main class="writing writing-article container">
