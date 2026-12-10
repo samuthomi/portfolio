@@ -53,6 +53,7 @@ const writing = defineCollection({
     draft: z.boolean().default(true),
     cover: z.object({
       staticSrc: z.string(),
+      mobileStaticSrc: z.string().optional(),
       animatedSrc: z.string().optional(),
       mobileAnimatedSrc: z.string().optional(),
       durationMs: z.number().int().positive().optional(),
