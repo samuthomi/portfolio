@@ -1409,7 +1409,8 @@ body:has(.lightbox[open]) {
 .writing-card:hover h2, .writing-card:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .writing .writing-meta { font-size: clamp(13px, 1.5vw, 14px); line-height: 1.5; margin-bottom: var(--space-2); }
 .writing-read, .writing-back, .writing-motion { font-size: 14px; line-height: 1.5; }
-.writing-read { text-decoration: none; }\n.writing-card:hover .writing-read, .writing-card:focus-visible .writing-read { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.writing-read { text-decoration: none; }
+.writing-card:hover .writing-read, .writing-card:focus-visible .writing-read { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
 .writing-back:hover, .writing-back:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
 .writing-column { max-width: var(--content-width); margin-inline: auto; }
 .writing-article-header h1 { font-size: clamp(32px, 4.6vw, 44px); line-height: 1.12; margin-block: var(--space-3) var(--space-2); }
