@@ -6,8 +6,6 @@ interface Props { article: Article }
 const { article } = Astro.props;
 const { data } = article;
 const url = new URL(`/writing/${data.slug}`, Astro.site).href;
-const shareUrl = encodeURIComponent(url);
-const shareTitle = encodeURIComponent(data.title);
 ---
 <BaseLayout title={`${data.title} - Samson Kirigua`} description={data.description} nav="writing" noindex={data.draft || !data.publishedAt || data.publishedAt.getTime() > Date.now()} preview={{
   title: data.title, description: data.previewDescription ?? data.description,
@@ -24,12 +22,6 @@ const shareTitle = encodeURIComponent(data.title);
       {data.cover && <ArticleHero cover={data.cover} />}
       <div class="writing-column writing-body"><slot /></div>
       <footer class="writing-column writing-article-footer">
-        <div class="writing-share">
-          <span>Share</span>
-          <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`}>LinkedIn</a>
-          <a href={`https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareTitle}`}>X</a>
-          <a href={`https://wa.me/?text=${shareTitle}%20${shareUrl}`}>WhatsApp</a>
-        </div>
         <a class="writing-back" href="/writing">← All writing</a>
       </footer>
     </article>
